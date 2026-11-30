@@ -1,18 +1,22 @@
-# 스마트 노트북 거치대 (Smart Laptop Stand)
+# Look At Me — 스마트 노트북 거치대
 
-웹캠과 비전 AI를 활용하여 사용자의 자세와 제스처에 따라 자동으로 높낮이, 회전, 기울기를 조절해주는 스마트 거치대 프로젝트입니다.
+웹캠으로 얼굴과 손을 인식해 거치대의 높이, 회전, 기울기를 제어하는 5인 팀 프로젝트입니다. 팀장을 맡아 개발 일정을 관리하고, 카메라 영상 인식과 Arduino 명령 연동을 구현했습니다.
 
-## 주요 기능
-- **자동 모드**: 얼굴 추적 및 거리/각도에 따른 자동 위치 조정
-- **제스처 모드**: 손동작(엄지, 손바닥, 주먹 등)을 통한 수동 제어
-- **한글 로그**: 웹캠 화면에 실시간 동작 상태 출력
+## 작동 방식
 
-## 설치 및 실행 방법
-1. 아두이노 업로드: Arduino_stand/arduino_stand.ino
-2. 파이썬 라이브러리 설치: pip install -r python_vision/requirements.txt
-3. 실행: python python_vision/main.py
+- **자동 모드**에서 웹캠으로 얼굴을 추적하고 거리와 각도를 기준으로 위치를 조정합니다.
+- **제스처 모드**에서 엄지, 손바닥, 주먹 등의 동작으로 거치대를 조작합니다.
+- Python 프로그램은 인식 상태를 화면에 표시하고 시리얼 통신으로 Arduino에 명령을 전달합니다.
 
-## 하드웨어 구성
-- N20 모터 (높이)
-- NEMA17 스테핑 모터 (회전)
-- MG90S 서보 모터 (기울기)
+## 구성 및 실행
+
+1. Arduino IDE에서 [arduino_stand.ino](arduino_stand/arduino_stand.ino)를 열어 보드에 업로드합니다.
+2. 웹캠과 Arduino를 연결하고, 실행 환경의 시리얼 포트를 [main.py](python_vision/main.py)에서 확인합니다.
+3. 저장소 루트에서 다음 명령을 실행합니다.
+
+```bash
+python -m pip install -r python_vision/requirements.txt
+python python_vision/main.py
+```
+
+하드웨어에는 높이 조절용 N20 모터, 회전용 NEMA17 스텝 모터, 기울기 조절용 MG90S 서보 모터를 사용했습니다.
